@@ -37,3 +37,42 @@ class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, Base):
                         index=True)
 
 ```
+
+1. **TODO** explain `dump_state.py`
+
+1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/handler.py`
+
+1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/__init__.py`
+
+1. Below the skeleton of your `handler.py`
+
+```[python]
+#!/usr/bin/env python3
+# coding: utf-8
+
+"""TODO docstring"""
+
+
+import sqlalchemy
+from soweego.commons.db_manager import DBManager
+from soweego.commons.file_utils import get_path
+from soweego.commons.models.${NEW DATABASE}_entity import ${NEW DATABASE}Entity
+
+def handler(tar_dump_path):
+    # Open the connection with the database and recreates the database table
+    db_manager = DBManager(
+        get_path('soweego.importer.resources', 'db_credentials.json'))
+    db_manager.drop(${NEW DATABASE}Entity)
+    db_manager.create(${NEW DATABASE}Entity)
+
+    # Extract data from the dump to fill every field of ${NEW DATABASE}Entity
+    # For each person you extract
+    session = db_manager.new_session()
+    # stuff ...
+    session.add(entity_describing_person_I_have_just_extracted)
+    # stuff...
+    session.commit()
+```
+
+## TODO
+* Explain soweego database schema

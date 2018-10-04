@@ -1,56 +1,39 @@
-* Crete an instance of MariaDB
-* Save your credentials in ./soweego/importer/resources/db_credentials.json; following this structure:
+1. Ensure to have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) setup
 
-```[json]
-{
-    "DB_ENGINE" : "mysql+pymysql",
-    "HOST" : "localhost",
-    "USER" : "root",
-    "PASSWORD" : "dba",
-    "TEST_DB" : "soweego",
-    "PROD_DB" : "soweego"
-}
-```
+1. Create a model for the database you want to add in `${PROJECT_ROOT}/soweego/commons/models/`
 
-* Creates a model class which extends BaseEntity:
+1. Call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name.
 
 ```[python]
-from sqlalchemy import Column
-from sqlalchemy import ForeignKey
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""${NEW_DATABASE} orm model"""
+
+__author__ = ''
+__email__ = ''
+__version__ = '1.0'
+__license__ = 'GPL-3.0'
+__copyright__ = 'Copyleft 2018, '
+
+from sqlalchemy import Column, ForeignKey
 from sqlalchemy import String
-from sqlalchemy import Integer
+from sqlalchemy.engine import Engine
 
 from .base_entity import BaseEntity
+from .base_link_entity import BaseLinkEntity
 
-class BibsysEntity(BaseEntity):
-    __tablename__ = "bibsys"
+from sqlalchemy.ext.declarative import declarative_base
 
-    id = Column(Integer, ForeignKey('base_entity.id'), primary_key=True, autoincrement=True)
-    alias_name = Column(String)
-    # ....
+Base = declarative_base()
+
+class ${NEW_DATABASE}Entity(BaseEntity, Base):
+    __tablename__ = "${NEW_DATABASE}"
+    # TODO define missing non-standard fields
+
+class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, Base):
+    __tablename__ = "musicbrainz_link"
+    catalog_id = Column(String(32), ForeignKey(${NEW_DATABASE}Entity.catalog_id), 
+                        index=True)
+
 ```
-
-* Create you handler method/procedure for dump "scraping"
-
-```[python]
-from soweego.importer.services.db_manager import DBManager
-
-def handle(file_path: str, mappings: dict, orm_model: BibsysEntity):
-    db_manager = DBManager('db_credential_path')
-    session = db_manager.new_session()
-    # ...
-```
-
-* Add to your DB session your model instances 
-
-```[python]
-current_entity = orm_model(...)
-session.add(current_entity)
-```
-
-* Import into the DB the session changes
-
-```[python]
-session.commit()
-```
-* pass your handler as argument in the ImportService.refresh_dump() method

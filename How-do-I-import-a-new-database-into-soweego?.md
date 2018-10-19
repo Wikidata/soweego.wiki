@@ -74,5 +74,10 @@ def handler(tar_dump_path):
     session.commit()
 ```
 
-## TODO
-* Explain soweego database schema
+## Running the import process
+1. Ensure to be in [test or production mode](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F).
+1. run `python3 -m soweego importer import_catalog ${YOUR_DATABASE_NAME}`
+   
+   You have the following options:
+   - `--output`, `-o`, **TODO**
+   - `--download-uri`, `-du`, **TODO**

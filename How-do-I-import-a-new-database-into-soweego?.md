@@ -74,6 +74,36 @@ def handler(tar_dump_path):
     session.commit()
 ```
 
+## Configuration of the import command to import your database
+In `importer.py` is defined the import command as follows:
+```
+@click.command()
+@click.argument('catalog', type=click.Choice(['bne', 'discogs', 'musicbrainz']))
+@click.option('--output', '-o', default='output', type=click.Path())
+@click.option('--download-uri', '-du', default=None)
+def import_catalog(catalog, output: str, download_uri: str) -> None:
+    """Checks if there is an updated dump in the output path;
+       if not downloads the dump"""
+
+    import_service = ImportService()
+    download_helper = BaseDumpDownloadHelper()
+
+    if catalog == 'bne':
+        raise NotImplementedError
+    elif catalog == 'discogs':
+        # TODO implement a DownloadHelper for Discogs. There's already an old style handler written
+        download_helper = BaseDumpDownloadHelper()
+    elif catalog == 'musicbrainz':
+        download_helper = MusicbrainzDumpDownloadHelper()
+
+    import_service.refresh_dump(
+        output, download_uri, download_helper)
+
+```
+In this sequence of `if`/`elif` you have to add a case for your database. Ensure, in the case of your database, to set the `download_helper` you built previously.
+
+The same database name you choose for the if statement needs to be added in the list: `@click.argument('catalog', type=click.Choice(['bne', 'discogs', 'musicbrainz']))`.
+
 ## Running the import process
 1. Ensure to be in [test or production mode](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F).
 1. run `python3 -m soweego importer import_catalog ${YOUR_DATABASE_NAME}`

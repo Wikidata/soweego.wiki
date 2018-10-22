@@ -38,41 +38,15 @@ class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, Base):
 
 ```
 
-1. **TODO** explain `dump_state.py`
-
-1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/handler.py`
+1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/${NEW_DATABASE}_dump_download_helper.py`
 
 1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/__init__.py`
 
-1. Below the skeleton of your `handler.py`
+1. Define a class inside your `${NEW_DATABASE}_dump_download_helper.py` called `${NEW_DATABASE}DownloadHelper` that inherits from `soweego.importer.commons.models.base_dump_download_helper.BaseDumpDownloadHelper` class.
 
-```[python]
-#!/usr/bin/env python3
-# coding: utf-8
-
-"""TODO docstring"""
-
-
-import sqlalchemy
-from soweego.commons.db_manager import DBManager
-from soweego.commons.file_utils import get_path
-from soweego.commons.models.${NEW DATABASE}_entity import ${NEW DATABASE}Entity
-
-def handler(tar_dump_path):
-    # Open the connection with the database and recreates the database table
-    db_manager = DBManager(
-        get_path('soweego.importer.resources', 'db_credentials.json'))
-    db_manager.drop(${NEW DATABASE}Entity)
-    db_manager.create(${NEW DATABASE}Entity)
-
-    # Extract data from the dump to fill every field of ${NEW DATABASE}Entity
-    # For each person you extract
-    session = db_manager.new_session()
-    # stuff ...
-    session.add(entity_describing_person_I_have_just_extracted)
-    # stuff...
-    session.commit()
-```
+1. `BaseDownloadHelper` defines two functions to override:
+    - `dump_download_uri`, which needs to compute and return the latest dump uri. You can avoid to implement this function. However you'll have to always call the import of your database with the `--download-uri` option.
+    - `import_from_dump`, in which 
 
 ## Configuration of the import command to import your database
 In `importer.py` is defined the import command as follows:

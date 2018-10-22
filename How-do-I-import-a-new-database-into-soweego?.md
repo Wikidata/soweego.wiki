@@ -79,5 +79,5 @@ def handler(tar_dump_path):
 1. run `python3 -m soweego importer import_catalog ${YOUR_DATABASE_NAME}`
    
    You have the following options:
-   - `--output`, `-o`, **TODO**
-   - `--download-uri`, `-du`, **TODO**
+   - `--output`, `-o`, for setting the output folder in which the dump will be stored
+   - `--download-uri`, `-du`, for specifying a precise dump to download

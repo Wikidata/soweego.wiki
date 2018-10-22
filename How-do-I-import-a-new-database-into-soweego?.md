@@ -46,7 +46,32 @@ class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, Base):
 
 1. `BaseDownloadHelper` defines two functions to override:
     - `dump_download_uri`, which needs to compute and return the latest dump uri. You can avoid to implement this function. However you'll have to always call the import of your database with the `--download-uri` option.
-    - `import_from_dump`, in which 
+    - `import_from_dump`, in which you create `${NEW_DATABASE}Entity` and `${NEW_DATABASE}LinkEntity` instances for each person and you store it in the database through the following set of instructions.
+
+### Instructions to store entities in database
+Setup:
+```
+db_manager = DBManager(
+            get_path('soweego.importer.resources', 'db_credentials.json'))
+db_manager.drop(${NEW_DATABASE}Entity)
+db_manager.create(${NEW_DATABASE}Entity)
+```
+Creating a transaction:
+```
+session = db_manager.new_session()
+```
+Adding an entity to a transaction
+```
+current_entity = ${NEW_DATABASE}Entity()
+...
+session.add(current_entity)
+```
+Committing a transaction:
+```
+session.commit()
+```
+
+Keep your sessions as small as possibile!
 
 ## Configuration of the import command to import your database
 In `importer.py` is defined the import command as follows:

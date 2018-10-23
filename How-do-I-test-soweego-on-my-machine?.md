@@ -1,19 +1,22 @@
-The project holds two setups: the test one and the production one.
-The next steps are common for both the environments:
-1. [Setup Docker in your machine](https://www.docker.com/get-started)
-1. Move to the **root of the project** and **don't move** unless it's written further in this document.
-1. Open the file `.env` with a text editor.
-1. Edit `DUMP_FOLDER=` with the path in which you want to store the downloaded dumps.
+The project holds 2 environments: test and production.
 
-## Testing environment
-1. Run the bash script `./scripts/docker/run_soweego_test.sh`
-1. Now you have an bash to work using *soweego*
-1. To run soweego: `python3 -m soweego`
+## Get started
+1. [Install Docker](https://www.docker.com/get-started);
+2. `git clone https://github.com/Wikidata/soweego.git`;
+2. `cd soweego`;
+3. open the `.env` file with your favorite text editor;
+4. edit `DUMP_FOLDER=` with the path in which you want to store the downloaded dumps.
+
+## Test environment
+1. Run `./scripts/docker/run_soweego_test.sh`;
+2. now you have a BASH shell with *soweego* inside;
+3. launch soweego with `python -m soweego`.
 
 You'll have also a MariaDB instance running.
+
 ## Production environment
-1. Run the bash script `./scripts/docker/run_soweego_prod.sh`
-1. To override the credentials of the database, give to the script above a `.json` file formatted like `${PROJECT_ROOT}/soweego/importer/resources/db_credentials.json`
+1. Run `./scripts/docker/run_soweego_prod.sh`;
+2. to override the credentials of the database, give to the script above a `.json` file formatted like `${PROJECT_ROOT}/soweego/importer/resources/db_credentials.json`
 
 Both the setups include a shared folder with the host: `/app/dump`.
 It is provided to store the dumps and preserve them through multiple executions.

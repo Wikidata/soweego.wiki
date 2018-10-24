@@ -65,7 +65,7 @@ session.commit()
 Keep your sessions as small as possibile!
 
 ## Set up the CLI to import your database
-``${PROJECT_ROOT}/soweego/importer/importer.py` contains the following CLI command:
+`${PROJECT_ROOT}/soweego/importer/importer.py` contains the following CLI command:
 ```py
 @click.command()
 @click.argument('catalog', type=click.Choice(['discogs', 'musicbrainz']))

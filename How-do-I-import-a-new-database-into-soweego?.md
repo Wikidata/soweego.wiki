@@ -92,7 +92,7 @@ The same database name you choose for the if statement needs to be added in the 
 
 ## Running the import process
 1. Ensure to be in [test or production mode](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F).
-1. run `python3 -m soweego importer import_catalog ${YOUR_DATABASE_NAME}`
+1. run `python -m soweego importer import_catalog ${YOUR_DATABASE_NAME}`
    
    You have the following options:
    - `--output`, `-o`, for setting the output folder in which the dump will be stored

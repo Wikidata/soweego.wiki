@@ -1,50 +1,42 @@
-1. Ensure to have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) setup
+1. Ensure you have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) up and running;
+2. create a model file for the database you want to import in `${PROJECT_ROOT}/soweego/commons/models/`;
+3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name.
 
-1. Create a model for the database you want to add in `${PROJECT_ROOT}/soweego/commons/models/`
-
-1. Call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name.
-
-```[python]
+```py
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""${NEW_DATABASE} orm model"""
+"""${NEW_DATABASE} ORM model"""
 
-__author__ = ''
-__email__ = ''
+__author__ = '${YOUR_NAME_HERE}'
+__email__ = '${YOUR_EMAIL_HERE}'
 __version__ = '1.0'
 __license__ = 'GPL-3.0'
-__copyright__ = 'Copyleft 2018, '
+__copyright__ = 'Copyleft 2018, ${YOUR_NAME_HERE}'
 
-from sqlalchemy import Column, ForeignKey
-from sqlalchemy import String
-from sqlalchemy.engine import Engine
-
-from .base_entity import BaseEntity
-from .base_link_entity import BaseLinkEntity
-
+from sqlalchemy import Column, ForeignKey, String
 from sqlalchemy.ext.declarative import declarative_base
 
-Base = declarative_base()
+from soweego.commons.models.base_entity import BaseEntity
+from soweego.commons.models.base_link_entity import BaseLinkEntity
 
-class ${NEW_DATABASE}Entity(BaseEntity, Base):
-    __tablename__ = "${NEW_DATABASE}"
-    # TODO define missing non-standard fields
+BASE = declarative_base()
 
-class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, Base):
-    __tablename__ = "musicbrainz_link"
+class ${NEW_DATABASE}Entity(BaseEntity, BASE):
+    __tablename__ = '${NEW_DATABASE}'
+    # TODO Optional: define missing non-standard fields here
+
+class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
+    __tablename__ = '${NEW_DATABASE}_link'
     catalog_id = Column(String(32), ForeignKey(${NEW_DATABASE}Entity.catalog_id), 
                         index=True)
 
 ```
 
 1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/${NEW_DATABASE}_dump_download_helper.py`
-
-1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/__init__.py`
-
-1. Define a class inside your `${NEW_DATABASE}_dump_download_helper.py` called `${NEW_DATABASE}DownloadHelper` that inherits from `soweego.importer.commons.models.base_dump_download_helper.BaseDumpDownloadHelper` class.
-
-1. `BaseDownloadHelper` defines two functions to override:
+2. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/__init__.py`
+3. Define a class inside your `${NEW_DATABASE}_dump_download_helper.py` called `${NEW_DATABASE}DownloadHelper` that inherits from `soweego.importer.commons.models.base_dump_download_helper.BaseDumpDownloadHelper` class.
+4. `BaseDownloadHelper` defines two functions to override:
     - `dump_download_uri`, which needs to compute and return the latest dump uri. You can avoid to implement this function. However you'll have to always call the import of your database with the `--download-uri` option.
     - `import_from_dump`, in which you create `${NEW_DATABASE}Entity` and `${NEW_DATABASE}LinkEntity` instances for each person and you store it in the database through the following set of instructions.
 

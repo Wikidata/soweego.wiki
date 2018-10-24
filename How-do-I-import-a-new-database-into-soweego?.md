@@ -64,30 +64,29 @@ session.commit()
 
 Keep your sessions as small as possibile!
 
-## Configuration of the import command to import your database
-In `importer.py` is defined the import command as follows:
+## Set up the CLI to import your database
+``${PROJECT_ROOT}/soweego/importer/importer.py` contains the following CLI command:
 ```py
 @click.command()
 @click.argument('catalog', type=click.Choice(['discogs', 'musicbrainz']))
+@click.option('--download-url', '-du', default=None)
 @click.option('--output', '-o', default='output', type=click.Path())
-@click.option('--download-uri', '-du', default=None)
-def import_catalog(catalog, output: str, download_uri: str) -> None:
+def import_cli(catalog: str, download_url: str, output: str) -> None:
     """Check if there is an updated dump in the output path;
        if not, download the dump"""
-
-    import_service = ImportService()
-    download_helper = BaseDumpDownloadHelper()
+    importer = Importer()
+    downloader = BaseDumpDownloader()
 
     if catalog == 'discogs':
-        download_helper = BaseDumpDownloadHelper()
+        downloader = DiscogsDumpDownloader()
     elif catalog == 'musicbrainz':
-        download_helper = MusicbrainzDumpDownloadHelper()
+        downloader = MusicBrainzDumpDownloader()
 
-    import_service.refresh_dump(
-        output, download_uri, download_helper)
+    importer.refresh_dump(
+        output, download_url, downloader)
 
 ```
-In this sequence of `if`/`elif` you have to add a case for your database. Ensure, in the case of your database, to set the `download_helper` you built previously.
+Add an `elif` case for your database and make sure you set the appropriate `downloader` for your database.
 
 The same database name you choose for the if statement needs to be added in the list: `@click.argument('catalog', type=click.Choice(['discogs', 'musicbrainz']))`.
 

@@ -96,4 +96,4 @@ The same database name you choose for the if statement needs to be added in the 
    
    You have the following options:
    - `--output`, `-o`, for setting the output folder in which the dump will be stored
-   - `--download-uri`, `-du`, for specifying a precise dump to download
+   - `--download-url`, `-du`, for specifying a dump URL to download

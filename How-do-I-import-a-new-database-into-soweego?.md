@@ -1,12 +1,12 @@
 1. Ensure you have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) up and running;
-2. create a model file for the database you want to import in `${PROJECT_ROOT}/soweego/commons/models/`;
-3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name.
+2. create a model file for the database you want to import in `${PROJECT_ROOT}/soweego/importer/models/`;
+3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name. Other variables (marked with a leading `$`) are optional.
 
 ```py
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-"""${NEW_DATABASE} ORM model"""
+"""${NEW_DATABASE} SQL Alchemy ORM model"""
 
 __author__ = '${YOUR_NAME_HERE}'
 __email__ = '${YOUR_EMAIL_HERE}'
@@ -17,8 +17,8 @@ __copyright__ = 'Copyleft 2018, ${YOUR_NAME_HERE}'
 from sqlalchemy import Column, ForeignKey, String
 from sqlalchemy.ext.declarative import declarative_base
 
-from soweego.commons.models.base_entity import BaseEntity
-from soweego.commons.models.base_link_entity import BaseLinkEntity
+from soweego.importer.models.base_entity import BaseEntity
+from soweego.importer.models.base_link_entity import BaseLinkEntity
 
 BASE = declarative_base()
 
@@ -33,12 +33,11 @@ class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
 
 ```
 
-1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/${NEW_DATABASE}_dump_download_helper.py`
-2. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}/__init__.py`
-3. Define a class inside your `${NEW_DATABASE}_dump_download_helper.py` called `${NEW_DATABASE}DownloadHelper` that inherits from `soweego.importer.commons.models.base_dump_download_helper.BaseDumpDownloadHelper` class.
-4. `BaseDownloadHelper` defines two functions to override:
-    - `dump_download_uri`, which needs to compute and return the latest dump uri. You can avoid to implement this function. However you'll have to always call the import of your database with the `--download-uri` option.
-    - `import_from_dump`, in which you create `${NEW_DATABASE}Entity` and `${NEW_DATABASE}LinkEntity` instances for each person and you store it in the database through the following set of instructions.
+1. create the file `${PROJECT_ROOT}/soweego/importer/${NEW_DATABASE}_dump_downloader.py`;
+2. define a class `${NEW_DATABASE}DumpDownloader(BaseDumpDownloader)`;
+4. override `BaseDumpDownloader` methods:
+    - `import_from_dump` creates `${NEW_DATABASE}Entity` and `${NEW_DATABASE}LinkEntity` instances for each entity and stores it in the database. See the instructions below;
+    - `dump_download_url` computes and returns the latest dump URL. The override is optional: if you don't implement it, you'll always have to call the import of your database with the `--download-url` option (see later).
 
 ### Instructions to store entities in database
 Setup:
@@ -67,22 +66,19 @@ Keep your sessions as small as possibile!
 
 ## Configuration of the import command to import your database
 In `importer.py` is defined the import command as follows:
-```
+```py
 @click.command()
-@click.argument('catalog', type=click.Choice(['bne', 'discogs', 'musicbrainz']))
+@click.argument('catalog', type=click.Choice(['discogs', 'musicbrainz']))
 @click.option('--output', '-o', default='output', type=click.Path())
 @click.option('--download-uri', '-du', default=None)
 def import_catalog(catalog, output: str, download_uri: str) -> None:
-    """Checks if there is an updated dump in the output path;
-       if not downloads the dump"""
+    """Check if there is an updated dump in the output path;
+       if not, download the dump"""
 
     import_service = ImportService()
     download_helper = BaseDumpDownloadHelper()
 
-    if catalog == 'bne':
-        raise NotImplementedError
-    elif catalog == 'discogs':
-        # TODO implement a DownloadHelper for Discogs. There's already an old style handler written
+    if catalog == 'discogs':
         download_helper = BaseDumpDownloadHelper()
     elif catalog == 'musicbrainz':
         download_helper = MusicbrainzDumpDownloadHelper()
@@ -93,7 +89,7 @@ def import_catalog(catalog, output: str, download_uri: str) -> None:
 ```
 In this sequence of `if`/`elif` you have to add a case for your database. Ensure, in the case of your database, to set the `download_helper` you built previously.
 
-The same database name you choose for the if statement needs to be added in the list: `@click.argument('catalog', type=click.Choice(['bne', 'discogs', 'musicbrainz']))`.
+The same database name you choose for the if statement needs to be added in the list: `@click.argument('catalog', type=click.Choice(['discogs', 'musicbrainz']))`.
 
 ## Running the import process
 1. Ensure to be in [test or production mode](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F).

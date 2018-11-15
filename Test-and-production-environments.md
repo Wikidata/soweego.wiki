@@ -6,7 +6,7 @@ You can access the folder shared with the local machine at `/app/shared`: it is 
 1. [Install Docker](https://www.docker.com/get-started);
 2. `git clone https://github.com/Wikidata/soweego.git`;
 3. `cd soweego`;
-4. set the `DOCKER_SHARED_FOLDER` environment variable in the `.env` file with an **absolute path** of your choice.
+4. set the `DOCKER_SHARED_FOLDER` environment variable in the `.env` file with an **absolute path** of your local machine.
 
 ## Launch the test environment
 1. `./scripts/docker/run_soweego_test.sh`;

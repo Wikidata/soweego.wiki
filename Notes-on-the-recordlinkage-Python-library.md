@@ -69,7 +69,17 @@ dtype: object
 ```
 
 # Indexing
-TODO
+- AKA **blocking** AKA **candidate acquisition**;
+- https://recordlinkage.readthedocs.io/en/latest/ref-index.html;
+- make pairs of records to reduce the space complexity (quadratic);
+- a simple call to the `Index.block(FIELD)` function is not enough for names, as it makes pairs that **exactly** agree, i.e., **like an exact match**;
+```py
+import recordlinkage
 
-# Blocking
-TODO
+index = recordlinkage.Index()
+index.block('name')
+candidates = index.index(dataframe_a, dataframe_b)
+```
+- we could inject the MariaDB full-text index [#126](https://github.com/Wikidata/soweego/issues/126) as a **user-defined algorithm**;
+- https://recordlinkage.readthedocs.io/en/latest/ref-index.html#user-defined-algorithms;
+- https://recordlinkage.readthedocs.io/en/latest/ref-index.html#examples.

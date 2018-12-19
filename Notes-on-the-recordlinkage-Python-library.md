@@ -1,5 +1,3 @@
-See for the first trial notes.
-
 # General
 - uses `jellyfish` under the hood for edit distances and phonetic algorithms.
 
@@ -18,7 +16,8 @@ dataset = pandas.DataFrame(
 ```
 - remember the order of values, i.e., `666` -> `'huey'`;
 
-# Cleaning AKA pre-processing AKA normalization AKA standardization
+# Cleaning
+- AKA **pre-processing** AKA **normalization** AKA **standardization**
 - https://recordlinkage.readthedocs.io/en/latest/ref-preprocessing.html
 - uses `pandas.Series`, a list-like object;
 - the `clean` function seems interesting at a first glimpse;
@@ -27,7 +26,7 @@ dataset = pandas.DataFrame(
 - nice ASCII folding via `strip_accents='ascii'`, **not done** by default;
 - `strip_accents='unicode'` keeps intact some Unicode chars, e.g., `œ`;
 - non-latin scripts are just not handled;
-
+- the `phonetic` function has the same problems as in `jellyfish`, see [#79](https://github.com/Wikidata/soweego/issues/79).
 ```py
 from recordlinkage.preprocessing import clean
 
@@ -46,6 +45,7 @@ names = pandas.Series(
 clean(names)
 ```
 ```
+Out:
 0
 1    charles hartshorne
 2
@@ -58,6 +58,7 @@ dtype: object
 clean(names, replace_by_none=None, strip_accents='ascii')
 ```
 ```
+Out:
 0                                  ,
 1                 charles hartshorne
 2
@@ -66,7 +67,6 @@ clean(names, replace_by_none=None, strip_accents='ascii')
 5    aaaaaaaeeeeeeeiiiiiioooooouuuuu
 dtype: object
 ```
-- the `phonetic` has the same problems as in `jellyfish`, see [#79](https://github.com/Wikidata/soweego/issues/79);
 
 # Indexing
 TODO

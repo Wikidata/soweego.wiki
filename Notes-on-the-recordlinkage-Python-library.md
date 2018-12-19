@@ -17,8 +17,8 @@ dataset = pandas.DataFrame(
 - remember the order of values, i.e., `666` -> `'huey'`;
 
 # Cleaning
-- AKA **pre-processing** AKA **normalization** AKA **standardization**
-- https://recordlinkage.readthedocs.io/en/latest/ref-preprocessing.html
+- AKA **pre-processing** AKA **normalization** AKA **standardization**;
+- https://recordlinkage.readthedocs.io/en/latest/ref-preprocessing.html;
 - uses `pandas.Series`, a list-like object;
 - the `clean` function seems interesting at a first glimpse;
 - by default, it **removes text inside brackets**. Might be useful, trivial to re-implement;
@@ -44,8 +44,8 @@ names = pandas.Series(
 ```py
 clean(names)
 ```
+Output:
 ```
-Out:
 0
 1    charles hartshorne
 2
@@ -57,8 +57,8 @@ dtype: object
 ```py
 clean(names, replace_by_none=None, strip_accents='ascii')
 ```
+Output:
 ```
-Out:
 0                                  ,
 1                 charles hartshorne
 2

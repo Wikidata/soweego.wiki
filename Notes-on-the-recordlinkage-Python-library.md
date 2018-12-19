@@ -79,12 +79,27 @@ dtype: object
 - make pairs of records to reduce the space complexity (quadratic);
 - a simple call to the `Index.block(FIELD)` function is not enough for names, as it makes pairs that **exactly** agree, i.e., **like an exact match**;
 ```py
-import recordlinkage
-
 index = recordlinkage.Index()
 index.block('name')
-candidates = index.index(dataframe_a, dataframe_b)
+candidate_pairs = index.index(source_dataset, target_dataset)
 ```
 - we could inject the MariaDB full-text index [#126](https://github.com/Wikidata/soweego/issues/126) as a **user-defined algorithm**;
 - https://recordlinkage.readthedocs.io/en/latest/ref-index.html#user-defined-algorithms;
 - https://recordlinkage.readthedocs.io/en/latest/ref-index.html#examples.
+
+# Comparing
+- https://recordlinkage.readthedocs.io/en/latest/ref-compare.html;
+- can be seen as **feature extraction**;
+- probably useful for [#143](https://github.com/Wikidata/soweego/issues/143);
+- the `Compare.date` function can be useful for dates: https://recordlinkage.readthedocs.io/en/latest/ref-compare.html#recordlinkage.compare.Date;
+- the `Compare.string` function implements `jellyfish` string edit distances + others: https://recordlinkage.readthedocs.io/en/latest/ref-compare.html#recordlinkage.compare.String;
+- the string **edit distance feature** is **binary**, not **scalar**: `feature_vectors.sum(1).value_counts()` below shows that;
+- the `threshold` kwarg gives a binary score for pairs above or below its value, i.e., `1` or `0`. **It's not really a threshold**;
+- not clear how the feature is fired by default, i.e., `threshold=None`;
+- better always use the `threshold` kwarg then, typically `3` for Levenshtein and `0.85` for Jaro-Winkler;
+```py
+comp = recordlinkage.Compare()
+comp.string('name', 'label', threshold=3)
+feature_vectors = comp.compute(candidate_pairs, source_dataset, target_dataset)
+print(feature_vectors.sum(1).value_counts())
+```

@@ -103,3 +103,22 @@ comp.string('name', 'label', threshold=3)
 feature_vectors = comp.compute(candidate_pairs, source_dataset, target_dataset)
 print(feature_vectors.sum(1).value_counts())
 ```
+
+# Classification
+- train with `fit(training_feature_vectors, match_index)`;
+- classify with `predict(classification_feature_vectors)`.
+
+## Training workflow
+INPUT = training set = existing QIDs with target IDs = dict `{ QID: target_ID }`;
+1. get the QID statements from Wikidata;
+2. query MariaDB for target ID data;
+3. load both into 2 `pandas.DataFrame`;
+4. pre-process;
+5. make the index with blocking -> `match_index` arg;
+6. feature extraction with comparison -> `training_feature_vectors` arg.
+
+## Naïve Bayes
+- https://recordlinkage.readthedocs.io/en/latest/ref-classifiers.html#recordlinkage.NaiveBayesClassifier;
+- https://recordlinkage.readthedocs.io/en/latest/notebooks/classifiers.html;
+- `recordlinkage.NaiveBayesClassifier` class;
+- works with **binary features**, also explains why the edit distance feature is binary.

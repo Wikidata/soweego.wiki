@@ -1,7 +1,12 @@
 # General
+- uses `pandas` for data structures, typically the `DataFrame`, `Series`, and `MultiIndex` classes;
+- https://pandas.pydata.org/pandas-docs/stable/dsintro.html;
+- https://pandas.pydata.org/pandas-docs/stable/advanced.html;
 - uses `jellyfish` under the hood for edit distances and phonetic algorithms.
 
 # Data format
+- https://pandas.pydata.org/pandas-docs/stable/dsintro.html#dataframe;
+- https://pandas.pydata.org/pandas-docs/stable/generated/pandas.DataFrame.html;
 - uses `pandas.DataFrame` to represent datasets. It's basically a table with column headers;
 - conversion from a `dict` is easy: key = column header, value = cell;
 - a value is a list, so `defaultdict(list)` is helpful;

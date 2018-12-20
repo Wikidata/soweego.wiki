@@ -109,7 +109,10 @@ print(feature_vectors.sum(1).value_counts())
 - classify with `predict(classification_feature_vectors)`;
 - we could give SVM a try: https://recordlinkage.readthedocs.io/en/latest/notebooks/classifiers.html#Support-Vector-Machines;
 - very recent docs update (Dec 17 2018!) on adapters: https://github.com/J535D165/recordlinkage/blob/master/docs/ref-classifiers.rst#adapters;
-- **it seems possible to inject a neural network with `keras`**.
+- **it seems possible to inject a neural network with `keras`**;
+- remember to set comparison of fields with missing values to `0`, i.e., pair disagreement:
+  - _Most classifiers can not handle comparison vectors with missing values._;
+  - no worries, `compare.string` does that by default.
 
 ## Training workflow
 INPUT = training set = existing QIDs with target IDs = dict `{ QID: target_ID }`;

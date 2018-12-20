@@ -106,7 +106,10 @@ print(feature_vectors.sum(1).value_counts())
 
 # Classification
 - train with `fit(training_feature_vectors, match_index)`;
-- classify with `predict(classification_feature_vectors)`.
+- classify with `predict(classification_feature_vectors)`;
+- we could give SVM a try: https://recordlinkage.readthedocs.io/en/latest/notebooks/classifiers.html#Support-Vector-Machines;
+- very recent docs update (Dec 17 2018!) on adapters: https://github.com/J535D165/recordlinkage/blob/master/docs/ref-classifiers.rst#adapters;
+- **it seems possible to inject a neural network with `keras`**.
 
 ## Training workflow
 INPUT = training set = existing QIDs with target IDs = dict `{ QID: target_ID }`;
@@ -120,5 +123,10 @@ INPUT = training set = existing QIDs with target IDs = dict `{ QID: target_ID }`
 ## Naïve Bayes
 - https://recordlinkage.readthedocs.io/en/latest/ref-classifiers.html#recordlinkage.NaiveBayesClassifier;
 - https://recordlinkage.readthedocs.io/en/latest/notebooks/classifiers.html;
+- **Code example**: https://github.com/J535D165/recordlinkage/blob/master/examples/supervised_learning_prob.py
 - `recordlinkage.NaiveBayesClassifier` class;
-- works with **binary features**, also explains why the edit distance feature is binary.
+- works with **binary features**, also explains why the edit distance feature is binary;
+- **not sure** what the `binarize` argument means. The docs say: _Threshold for binarizing (mapping to booleans) of sample features. If None, input is presumed to consist of multilevel vectors_;
+- the code example uses `binary_vectors` and sets toy `m` and `u` probabilities:
+  1. are comparison vectors (point 6 of the training workflow) the expected input?
+  2. should we compute `m` and `u` on our own as well?

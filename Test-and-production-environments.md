@@ -1,14 +1,18 @@
-_soweego_ ships with 2 [Docker containers](https://www.docker.com/resources/what-container): **test** and **production**.
-
-You can access the folder shared with the local machine at `/app/shared`: it is useful to persist input and output files through multiple executions.
-
 ## Get started
 1. [Install Docker](https://www.docker.com/get-started);
-2. `git clone https://github.com/Wikidata/soweego.git`;
-3. `cd soweego`;
-4. set the `DOCKER_SHARED_FOLDER` environment variable in the `.env` file with an **absolute path** of your local machine.
+2. In your terminal launch the following commands:
+```bash
+git clone https://github.com/Wikidata/soweego.git
+cd soweego
+```
 
-## Launch the test environment
+## Test environment
+
+### When should you use it?
+
+### What do you need to run it?
+
+### How do you run it?
 1. `./scripts/docker/launch_test.sh`;
 2. you are now in a Docker container BASH shell with a fully working soweego instance.
 

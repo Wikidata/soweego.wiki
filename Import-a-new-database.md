@@ -24,10 +24,16 @@ BASE = declarative_base()
 
 class ${NEW_DATABASE}Entity(BaseEntity, BASE):
     __tablename__ = '${NEW_DATABASE}'
+    __mapper_args__ = {
+        'polymorphic_identity': __tablename__,
+        'concrete': True}
     # TODO Optional: define missing non-standard fields here
 
 class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
     __tablename__ = '${NEW_DATABASE}_link'
+    __mapper_args__ = {
+        'polymorphic_identity': __tablename__,
+        'concrete': True}
     catalog_id = Column(String(32), ForeignKey(${NEW_DATABASE}Entity.catalog_id), 
                         index=True)
 
@@ -42,8 +48,7 @@ class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
 ### Instructions to store entities in database
 Setup:
 ```
-db_manager = DBManager(
-            get_path('soweego.importer.resources', 'db_credentials.json'))
+db_manager = DBManager()
 db_manager.drop(${NEW_DATABASE}Entity)
 db_manager.create(${NEW_DATABASE}Entity)
 ```

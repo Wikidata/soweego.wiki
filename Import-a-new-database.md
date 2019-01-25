@@ -30,7 +30,7 @@ class ${NEW_DATABASE}Entity(BaseEntity, BASE):
         'concrete': True}
     # TODO Optional: define database-specific columns here
     # For instance:
-    # birth_place = Column(String())
+    # birth_place = Column(String(255))
 
 class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
     __tablename__ = '${NEW_DATABASE}_link'

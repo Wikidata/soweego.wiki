@@ -1,6 +1,7 @@
 1. Ensure you have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) up and running;
 2. create a model file for the database you want to import in `${PROJECT_ROOT}/soweego/importer/models/`;
-3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name. Other variables (marked with a leading `$`) are optional.
+3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name. Other variables (marked with a leading `$`) are optional;
+4. **optional:** you can define database-specific columns, see `TODO`. Column names **must be unique**: no overlapping among classes.
 
 ```py
 #!/usr/bin/env python3
@@ -27,7 +28,9 @@ class ${NEW_DATABASE}Entity(BaseEntity, BASE):
     __mapper_args__ = {
         'polymorphic_identity': __tablename__,
         'concrete': True}
-    # TODO Optional: define missing non-standard fields here
+    # TODO Optional: define database-specific columns here
+    # For instance:
+    # birth_place = Column(String())
 
 class ${NEW_DATABASE}LinkEntity(BaseLinkEntity, BASE):
     __tablename__ = '${NEW_DATABASE}_link'

@@ -7,11 +7,11 @@
 - mean performance scores over the folds.
 
 # Algorithms parameters
-- Naïve Bayes:
+- Naïve Bayes (NB):
   - binarize = 0.1;
   - alpha = 0.0001;
-- linear SVM: default parameters as per scikit [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html);
-- Single-layer perceptron:
+- linear SVM (LSVM): default parameters as per scikit [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html);
+- single-layer perceptron (SLP):
   - layer = fully connected (`Dense`);
   - activation = sigmoid;
   - optimizer = stochastic gradient descent;
@@ -23,7 +23,7 @@
 | Algorithm | Dataset | Entity | Precision (std) | Recall (std) | F-score (std)
 | --- | --- | --- | --- | --- | ---
 | NB | Discogs | Band | .789 (.0031) | .941 (.0004) | .859 (.002)
-| SVM | Discogs | Band | .785 (.0058) | .946 (.0029) | .858 (.0034)
+| LSVM | Discogs | Band | .785 (.0058) | .946 (.0029) | .858 (.0034)
 | SLP | Discogs | Band | .776 (.0041) | .956 (.0012) | .857 (.0029)
 | NB | Discogs | Musician | .836 (.0018) | .958 (.0012) | .893 (.0013)
 | SVM | Discogs | Musician | .814 (.0015) | .986 (.0003) | .892 (.001) 
@@ -52,6 +52,8 @@
 
 # Confidence
 The following plots display the confidence scores distribution and the total predictions yielded by each algorithm on each target classification set.
+
+Note that linear SVM is omitted since it does not output probability scores.
 
 Axes:
 - x = # predictions;
@@ -96,3 +98,85 @@ Axes:
 [NB](https://github.com/Wikidata/soweego/files/3108125/musicbrainz_musician_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108127/musicbrainz_musician_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108128/musicbrainz_musician_slp_linker_result.pdf).
+
+# Comparison
+
+## Discogs band
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## Discogs musician
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## IMDb director
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## IMDb director
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## IMDb producer
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## IMDb writer
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## MusicBrainz band
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO
+
+## MusicBrainz musician
+WD items: 
+
+| Measure | NB | LSVM | SVM | SLP
+| --- | --- | --- | --- | ---
+| Precision | TODO | TODO | TODO | TODO
+| Recall | TODO | TODO | TODO | TODO
+| F-score | TODO | TODO | TODO | TODO
+| # predictions | TODO | TODO | TODO | TODO

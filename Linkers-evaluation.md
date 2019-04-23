@@ -67,15 +67,15 @@ Axes:
 [SVM](https://github.com/Wikidata/soweego/files/3108101/discogs_musician_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108102/discogs_musician_slp_linker_result.pdf).
 
-## IMDb musician
-[NB](https://github.com/Wikidata/soweego/files/3108109/imdb_musician_nb_linker_result.pdf),
-[SVM](https://github.com/Wikidata/soweego/files/3108110/imdb_musician_svm_linker_result.pdf),
-[SLP](https://github.com/Wikidata/soweego/files/3108112/imdb_musician_slp_linker_result.pdf).
-
 ## IMDb director
 [NB](https://github.com/Wikidata/soweego/files/3108118/imdb_director_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108119/imdb_director_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108117/imdb_director_slp_linker_result.pdf).
+
+## IMDb musician
+[NB](https://github.com/Wikidata/soweego/files/3108109/imdb_musician_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108110/imdb_musician_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108112/imdb_musician_slp_linker_result.pdf).
 
 ## IMDb producer
 [NB](https://github.com/Wikidata/soweego/files/3108123/imdb_producer_nb_linker_result.pdf),

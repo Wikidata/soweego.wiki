@@ -3,8 +3,8 @@
 - output folder: `/srv/dev/20190411`;
 - head commit: 1505429997b878568a9e24185dc3afa7ad4720eb;
 - command: `python -m soweego linker evaluate ${Algorithm} ${Dataset} ${Entity}`;
-- evaluation technique: stratified 5-fold cross validation;
-- mean performance scores over the folds
+- evaluation technique: stratified 5-fold cross validation over training/test splits;
+- mean performance scores over the folds.
 
 # Algorithms parameters
 - Naïve Bayes:
@@ -22,18 +22,12 @@
 # Performance
 | Algorithm | Dataset | Entity | Precision (std) | Recall (std) | F-score (std)
 | --- | --- | --- | --- | --- | ---
-| NB | Discogs | Musician | .836 (.0018) | .958 (.0012) | .893 (.0013)
-| SVM | Discogs | Musician | .814 (.0015) | .986 (.0003) | .892 (.001) 
-| SLP | Discogs | Musician | .815 (.002) | .985 (.0006) | .892 (.0012)
 | NB | Discogs | Band | .789 (.0031) | .941 (.0004) | .859 (.002)
 | SVM | Discogs | Band | .785 (.0058) | .946 (.0029) | .858 (.0034)
 | SLP | Discogs | Band | .776 (.0041) | .956 (.0012) | .857 (.0029)
-| NB | MusicBrainz | Musician | .955 (.0009) | .936 (.0011) | .946 (.00068)
-| SVM | MusicBrainz | Musician | .941 (.0011) | .962 (.001) | .952 (.0004)
-| SLP | MusicBrainz | Musician | .943 (.0018) | .956 (.0019) | .949 (.0007)
-| NB | MusicBrainz | Band | .822 (.00169) | .985 (.0008) | .896 (.001)
-| SVM | MusicBrainz | Band | .943 (.0019) | .888 (.0027) | .914 (.0016)
-| SLP | MusicBrainz | Band | .93 (.0265) | .885 (.0103) | .907 (.0082)
+| NB | Discogs | Musician | .836 (.0018) | .958 (.0012) | .893 (.0013)
+| SVM | Discogs | Musician | .814 (.0015) | .986 (.0003) | .892 (.001) 
+| SLP | Discogs | Musician | .815 (.002) | .985 (.0006) | .892 (.0012)
 | NB | IMDb | Actor | TODO | TODO | TODO
 | SVM | IMDb | Actor | TODO | TODO | TODO
 | SLP | IMDb | Actor | TODO | TODO | TODO
@@ -49,3 +43,56 @@
 | NB | IMDb | Writer | .91 (.003) | .961 (.0022) | .935 (.0022)
 | SVM | IMDb | Writer | .936 (.0029) | .948 (.0025) | .942 (.0026)
 | SLP | IMDb | Writer | .903 (.0154) | .955 (.0147) | .928 (.0047)
+| NB | MusicBrainz | Band | .822 (.00169) | .985 (.0008) | .896 (.001)
+| SVM | MusicBrainz | Band | .943 (.0019) | .888 (.0027) | .914 (.0016)
+| SLP | MusicBrainz | Band | .93 (.0265) | .885 (.0103) | .907 (.0082)
+| NB | MusicBrainz | Musician | .955 (.0009) | .936 (.0011) | .946 (.00068)
+| SVM | MusicBrainz | Musician | .941 (.0011) | .962 (.001) | .952 (.0004)
+| SLP | MusicBrainz | Musician | .943 (.0018) | .956 (.0019) | .949 (.0007)
+
+# Confidence
+The following plots display the confidence scores distribution and the total predictions yielded by each algorithm on each target classification set.
+
+Axes:
+- x = # predictions;
+- y = confidence score.
+
+## Discogs band
+[NB](https://github.com/Wikidata/soweego/files/3108108/discogs_band_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108107/discogs_band_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108106/discogs_band_slp_linker_result.pdf).
+
+## Discogs musician
+[NB](https://github.com/Wikidata/soweego/files/3108104/discogs_musician_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108101/discogs_musician_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108102/discogs_musician_slp_linker_result.pdf).
+
+## IMDb musician
+[NB](https://github.com/Wikidata/soweego/files/3108109/imdb_musician_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108110/imdb_musician_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108112/imdb_musician_slp_linker_result.pdf).
+
+## IMDb director
+[NB](https://github.com/Wikidata/soweego/files/3108118/imdb_director_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108119/imdb_director_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108117/imdb_director_slp_linker_result.pdf).
+
+## IMDb producer
+[NB](https://github.com/Wikidata/soweego/files/3108123/imdb_producer_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108121/imdb_producer_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108122/imdb_producer_slp_linker_result.pdf).
+
+## IMDb writer
+[NB](https://github.com/Wikidata/soweego/files/3108115/imdb_writer_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108113/imdb_writer_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108114/imdb_writer_slp_linker_result.pdf).
+
+## MusicBrainz band
+[NB](https://github.com/Wikidata/soweego/files/3108129/musicbrainz_band_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108130/musicbrainz_band_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108132/musicbrainz_band_slp_linker_result.pdf).
+
+## MusicBrainz musician
+[NB](https://github.com/Wikidata/soweego/files/3108125/musicbrainz_musician_nb_linker_result.pdf),
+[SVM](https://github.com/Wikidata/soweego/files/3108127/musicbrainz_musician_svm_linker_result.pdf),
+[SLP](https://github.com/Wikidata/soweego/files/3108128/musicbrainz_musician_slp_linker_result.pdf).

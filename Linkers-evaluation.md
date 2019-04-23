@@ -102,14 +102,14 @@ Axes:
 # Comparison
 
 ## Discogs band
-WD items: 
+WD items: 50,316
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
-| # predictions | TODO | TODO | TODO | TODO
+| Precision | .789 | .785 | TODO | .776
+| Recall | .941 | .946 | TODO | TODO
+| F-score | .859 | .858 | TODO | .857
+| # predictions | 820 | 51 | 94,430 | 91,295
 
 ## Discogs musician
 WD items: 
@@ -131,7 +131,7 @@ WD items:
 | F-score | TODO | TODO | TODO | TODO
 | # predictions | TODO | TODO | TODO | TODO
 
-## IMDb director
+## IMDb musician
 WD items: 
 
 | Measure | NB | LSVM | SVM | SLP

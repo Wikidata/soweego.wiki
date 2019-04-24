@@ -10,7 +10,10 @@
 - Naïve Bayes (NB):
   - binarize = 0.1;
   - alpha = 0.0001;
-- linear SVM (LSVM): default parameters as per scikit [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html);
+- `liblinear` SVM (LSVM): default parameters as per scikit [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html);
+- `libsvm` SVM (SVM):
+  - kernel = linear;
+  - other parameters as per scikit [SVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html) defaults;
 - single-layer perceptron (SLP):
   - layer = fully connected (`Dense`);
   - activation = sigmoid;
@@ -24,6 +27,7 @@
 | --- | --- | --- | --- | --- | ---
 | NB | Discogs | Band | .789 (.0031) | .941 (.0004) | .859 (.002)
 | LSVM | Discogs | Band | .785 (.0058) | .946 (.0029) | .858 (.0034)
+| SVM | Discogs | Band | .777 (.003) | .963 (.0016) | .86 (.0024)
 | SLP | Discogs | Band | .776 (.0041) | .956 (.0012) | .857 (.0029)
 | NB | Discogs | Musician | .836 (.0018) | .958 (.0012) | .893 (.0013)
 | SVM | Discogs | Musician | .814 (.0015) | .986 (.0003) | .892 (.001) 
@@ -106,9 +110,9 @@ WD items: 50,316
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | .789 | .785 | TODO | .776
-| Recall | .941 | .946 | TODO | TODO
-| F-score | .859 | .858 | TODO | .857
+| Precision | .789 | .785 | .777 | .776
+| Recall | .941 | .946 | .963 | .957
+| F-score | .859 | .858 | .86 | .857
 | # predictions | 820 | 51 | 94,430 | 91,295
 
 ## Discogs musician
@@ -116,9 +120,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .836 | .814 | .815 | .815
+| Recall | .958 | .986 | .985 | .985
+| F-score | .893 | .892 | .892 | .892
 | # predictions | TODO | TODO | TODO | TODO
 
 ## IMDb director
@@ -126,9 +130,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .897 | .919 | .908 | .867
+| Recall | .971 | .942 | .958 | .953
+| F-score | .932 | .93 | .932 | .908
 | # predictions | TODO | TODO | TODO | TODO
 
 ## IMDb musician
@@ -136,9 +140,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .891 | .917 | .908 | .922
+| Recall | .96 | .937 | .942 | .914
+| F-score | .924 | .927 | .924 | .918
 | # predictions | TODO | TODO | TODO | TODO
 
 ## IMDb producer
@@ -146,9 +150,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .871 | .92 | .923 | .862
+| Recall | .97 | .938 | .926 | .914
+| F-score | .918 | .929 | .925 | .883
 | # predictions | TODO | TODO | TODO | TODO
 
 ## IMDb writer
@@ -156,9 +160,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .91 | .936 | .932 | .903
+| Recall | .961 | .948 | .954 | .955
+| F-score | .935 | .942 | .943 | .928
 | # predictions | TODO | TODO | TODO | TODO
 
 ## MusicBrainz band
@@ -166,9 +170,9 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .822 | .943 | .939 | .93
+| Recall | .985 | .888 | .893 | .885
+| F-score | .896 | .914 | .915 | .907
 | # predictions | TODO | TODO | TODO | TODO
 
 ## MusicBrainz musician
@@ -176,7 +180,7 @@ WD items:
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
-| Precision | TODO | TODO | TODO | TODO
-| Recall | TODO | TODO | TODO | TODO
-| F-score | TODO | TODO | TODO | TODO
+| Precision | .955 | .941 | .95 | .943
+| Recall | .936 | .962 | .938 | .956
+| F-score | .946 | .952 | .944 | .949
 | # predictions | TODO | TODO | TODO | TODO

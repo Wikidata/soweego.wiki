@@ -104,6 +104,8 @@ Axes:
 [SLP](https://github.com/Wikidata/soweego/files/3108128/musicbrainz_musician_slp_linker_result.pdf).
 
 # Comparison
+**N.B.:** the prediction threshold is set to 0.0000000001, i.e., equivalent to almost all matches.
+See the plots above to have a rough idea on the amount of confident predictions.
 
 ## Discogs band
 WD items: 50,316
@@ -114,73 +116,81 @@ WD items: 50,316
 | Recall | .941 | .946 | .963 | .957
 | F-score | .859 | .858 | .86 | .857
 | # predictions | 820 | 51 | 94,430 | 91,295
+| # confident | ~200 (~0.8) | N.A. | ~20k (~0.75) | ~10k (~0.75)
 
 ## Discogs musician
-WD items: 
+WD items: 199,180
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .836 | .814 | .815 | .815
 | Recall | .958 | .986 | .985 | .985
 | F-score | .893 | .892 | .892 | .892
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 3,872 | 200 | 533,301 | 517,450
+| # confident | ~1.6k (~0.8) | N.A. | ~100k (~0.8) | ~70k (~0.8)
 
 ## IMDb director
-WD items: 
+WD items: 9,249
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .897 | .919 | .908 | .867
 | Recall | .971 | .942 | .958 | .953
 | F-score | .932 | .93 | .932 | .908
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 192 | 10 | 17,557 | 17,187
+| # confident |  | N.A. |  |
 
 ## IMDb musician
-WD items: 
+WD items: 217,139
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .891 | .917 | .908 | .922
 | Recall | .96 | .937 | .942 | .914
 | F-score | .924 | .927 | .924 | .918
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 4,806 | 218 | 406,674 | 398,346
+| # confident |  |  |  |
 
 ## IMDb producer
-WD items: 
+WD items: 2,251
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .871 | .92 | .923 | .862
 | Recall | .97 | .938 | .926 | .914
 | F-score | .918 | .929 | .925 | .883
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 56 | 3 | 5,249 | 5,116
+| # confident |  |  |  |
 
 ## IMDb writer
-WD items: 
+WD items: 16,446
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .91 | .936 | .932 | .903
 | Recall | .961 | .948 | .954 | .955
 | F-score | .935 | .942 | .943 | .928
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 428 | 17 | 45,122 | 44,338
+| # confident |  |  |  |
 
 ## MusicBrainz band
-WD items: 
+WD items: 32,658
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .822 | .943 | .939 | .93
 | Recall | .985 | .888 | .893 | .885
 | F-score | .896 | .914 | .915 | .907
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 265 | 33 | 39,618 | 38,012
+| # confident |  |  |  |
 
 ## MusicBrainz musician
-WD items: 
+WD items: 153,725
 
 | Measure | NB | LSVM | SVM | SLP
 | --- | --- | --- | --- | ---
 | Precision | .955 | .941 | .95 | .943
 | Recall | .936 | .962 | .938 | .956
 | F-score | .946 | .952 | .944 | .949
-| # predictions | TODO | TODO | TODO | TODO
+| # predictions | 2,833 | 154 | 280,029 | 260,530
+| # confident |  |  |  |

@@ -107,8 +107,8 @@ Axes:
 See the plots above to have a rough idea on the amount of confident predictions.
 
 Threshold values:
-- # predictions >= 0.0000000001, i.e., equivalent to almost all matches;
-- # confident >= 0.8.
+- \# predictions >= 0.0000000001, i.e., equivalent to almost all matches;
+- \# confident >= 0.8.
 
 ## Discogs band
 WD items: 50,316

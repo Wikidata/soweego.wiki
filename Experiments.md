@@ -104,6 +104,15 @@ https://github.com/Wikidata/soweego/issues/285
 - All optimizers seem to do a similar job;
 - no specific impact on the performance.
 
+# Max Levenshtein VS average Levenshtein
+https://github.com/Wikidata/soweego/issues/176
+
+## Setting
+- run: May 7 2019;
+- output folder: `soweego-2.eqiad.wmflabs:/srv/dev/20190507/`;
+- head commit: ddd5d719793ea217267413a52d1d2e5b90c341a7;
+- command: `python -m soweego linker evaluate ${Algorithm} ${Dataset} ${Entity}`.
+
 ## Discogs band
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---

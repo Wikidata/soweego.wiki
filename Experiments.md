@@ -100,83 +100,118 @@ https://github.com/Wikidata/soweego/issues/285
 | adagrad | .946 | .953 | .950
 | adadelta | .941 | .958 | .950
 
-# Max Levenshtein VS average Levenshtein
-https://github.com/Wikidata/soweego/issues/176
-
-## Setting
-- run: May 7 2019;
-- output folder: `soweego-2.eqiad.wmflabs:/srv/dev/20190507/`;
-- head commit: ddd5d719793ea217267413a52d1d2e5b90c341a7;
-- command: `python -m soweego linker evaluate ${Algorithm} ${Dataset} ${Entity}`.
+## Takeaways
+- All optimizers seem to do a similar job;
+- no specific impact on the performance.
 
 ## Discogs band
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .787 | .955 | .863
-| lsvm | .780 | .960 | .861
-| svm | .777 | .963 | .860
-| slp | .784 | .954 | .861
-| mlp | .822 | .925 | .870
+| nb max | .787 | .955 | **.863**
+| nb avg | .789 | .941 | .859
+| lsvm max | .780 | .960 | **.861**
+| lsvm avg | .785 | .946 | .858
+| svm max | .777 | .963 | .860
+| svm avg | .777 | .963 | .860
+| slp max | .784 | .954 | **.861**
+| slp avg | .776 | .956 | .857
+| mlp max | .822 | .925 | .870
 
 ## Discogs musician
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .831 | .975 | .897
-| lsvm | .818 | .985 | .894
-| svm | .815 | .985 | .892
-| slp | .821 | .983 | .895
-| mlp | .852 | .963 | .904
+| nb max | .831 | .975 | **.897**
+| nb avg | .836 | .958 | .893
+| lsvm max | .818 | .985 | **.894**
+| lsvm avg | .814 | .986 | .892
+| svm max | .815 | .985 | .892
+| svm avg | .815 | .985 | .892
+| slp max | .821 | .983 | **.895**
+| slp avg | .815 | .985 | .892
+| mlp max | .852 | .963 | .904
 
 ## Imdb director
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .896 | .971 | .932
-| lsvm | .919 | .943 | .931
-| svm | .911 | .950 | .930
-| slp | .917 | .953 | .935
-| mlp | .913 | .964 | .938
+| nb max | .896 | .971 | .932
+| nb avg | .897 | .971 | .932
+| lsvm max | .919 | .943 | **.931**
+| lsvm avg | .919 | .942 | .930
+| svm max | .911 | .950 | .930
+| svm avg | .908 | .958 | **.932**
+| slp max | .917 | .953 | **.935**
+| slp avg | .867 | .953 | .908
+| mlp max | .913 | .964 | .938
 
 ## Imdb musician
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .889 | .962 | .924
-| lsvm | .917 | .938 | .927
-| svm | .904 | .944 | .924
-| slp | .924 | .929 | .926
-| mlp | .912 | .951 | .931
+| nb max | .889 | .962 | .924
+| nb avg | .891 | .960 | .924
+| lsvm max | .917 | .938 | .927
+| lsvm avg | .917 | .937 | .927
+| svm max | .904 | .944 | .924
+| svm avg | .908 | .942 | .924
+| slp max | .924 | .929 | **.926**
+| slp avg | .922 | .914 | .918
+| mlp max | .912 | .951 | .931
 
 ## Imdb producer
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .870 | .971 | .918
-| lsvm | .920 | .940 | .930
-| svm | .923 | .927 | .925
-| slp | .914 | .940 | .927
-| mlp | .911 | .956 | .933
+| nb max | .870 | .971 | .918
+| nb avg | .871 | .970 | .918
+| lsvm max | .920 | .940 | **.930**
+| lsvm avg | .920 | .938 | .929
+| svm max | .923 | .927 | .925
+| svm avg | .923 | .926 | .925
+| slp max | .914 | .940 | **.927**
+| slp avg | .862 | .914 | .883
+| mlp max | .911 | .956 | .933
 
 ## Imdb writer
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .904 | .975 | .938
-| lsvm | .936 | .949 | .943
-| svm | .932 | .954 | .943
-| slp | .938 | .946 | .942
-| mlp | .930 | .963 | .946
+| nb max | .904 | .975 | **.938**
+| nb avg | .910 | .961 | .935
+| lsvm max | .936 | .949 | **.943**
+| lsvm avg | .936 | .948 | .942
+| svm max | .932 | .954 | .943
+| svm avg | .932 | .954 | .943
+| slp max | .938 | .946 | **.942**
+| slp avg | .903 | .955 | .928
+| mlp max | .930 | .963 | .946
 
 ## Musicbrainz band
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .821 | .987 | .896
-| lsvm | .944 | .879 | .910
-| svm | .930 | .891 | .910
-| slp | .953 | .865 | .907
-| mlp | .906 | .918 | .911
+| nb max | .821 | .987 | .896
+| nb avg | .822 | .985 | .896
+| lsvm max | .944 | .879 | .910
+| lsvm avg | .943 | .888 | **.914**
+| svm max | .930 | .891 | .910
+| svm avg | .939 | .893 | **.915**
+| slp max | .953 | .865 | .907
+| slp avg | .930 | .885 | .907
+| mlp max | .906 | .918 | .911
 
 ## Musicbrainz musician
 | Algorithm | Precision | Recall | F-score
 | --- | --- | --- | ---
-| nb | .955 | .936 | .946
-| lsvm | .941 | .963 | .952
-| svm | .951 | .938 | .944
-| slp | .942 | .957 | .949
-| mlp | .939 | .970 | .954
+| nb max | .955 | .936 | .946
+| nb avg | .955 | .936 | .946
+| lsvm max | .941 | .963 | .952
+| lsvm avg | .941 | .962 | .952
+| svm max | .951 | .938 | .944
+| svm avg | .950 | .938 | .944
+| slp max | .942 | .957 | .949
+| slp avg | .943 | .956 | .949
+| mlp max | .939 | .970 | .954
+
+## Takeaways
+The impact of max Levenshtein:
+- NB is always improved or left untouched;
+- LSVM is always improved, left untouched for IMDb director, but worsens for MusicBrainz band;
+- SVM is often left untouched, but worsens for IMDb director and MusicBrainz band;
+- SLP is always improved with the highest impact, left untouched for MusicBrainz;
+- **conclusion:** max Levenshtein should replace the average one.

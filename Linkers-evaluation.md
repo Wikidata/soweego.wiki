@@ -21,6 +21,19 @@
   - loss = binary cross-entropy;
   - training batch size = 1,024;
   - training epochs = 100.
+- multi-layer perceptron (MLP):
+  - layers = 128 > BN > 32 > BN > 1
+    - fully connected layers followed by BatchNormalization (BN)
+  - activation:
+    - hidden layers = relu;
+    - output layer = sigmoid;
+  - optimizer = Adadelta;
+  - loss = binary cross-entropy
+  - training batch size = 1,024;
+  - training epochs = 1000;
+  - early stopping:
+    - patience = 100;
+
 
 # Performance
 | Algorithm | Dataset | Entity | Precision (std) | Recall (std) | F-score (std)
@@ -35,6 +48,7 @@
 | NB | IMDb | Actor | TODO | TODO | TODO
 | SVM | IMDb | Actor | TODO | TODO | TODO
 | SLP | IMDb | Actor | TODO | TODO | TODO
+| MLP | IMDb | Actor | TODO | TODO | TODO
 | NB | IMDb | Director | .897 (.00195) | .971 (.0012) | .932 (.001)
 | SVM | IMDb | Director | .919 (.0031) | .942 (.0019) | .93 (.002)
 | SLP | IMDb | Director | .867 (.0115) | .953 (.0043) | .908 (.0056)
@@ -67,41 +81,49 @@ Axes:
 [NB](https://github.com/Wikidata/soweego/files/3108108/discogs_band_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108107/discogs_band_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108106/discogs_band_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161806/discogs_band_mlp.pdf)
 
 ## Discogs musician
 [NB](https://github.com/Wikidata/soweego/files/3108104/discogs_musician_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108101/discogs_musician_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108102/discogs_musician_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161809/discogs_musician_mlp.pdf)
 
 ## IMDb director
 [NB](https://github.com/Wikidata/soweego/files/3108118/imdb_director_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108119/imdb_director_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108117/imdb_director_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161811/imdb_director_mlp.pdf)
 
 ## IMDb musician
 [NB](https://github.com/Wikidata/soweego/files/3108109/imdb_musician_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108110/imdb_musician_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108112/imdb_musician_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161813/imdb_musician_mlp.pdf)
 
 ## IMDb producer
 [NB](https://github.com/Wikidata/soweego/files/3108123/imdb_producer_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108121/imdb_producer_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108122/imdb_producer_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161815/imdb_producer_mlp.pdf)
 
 ## IMDb writer
 [NB](https://github.com/Wikidata/soweego/files/3108115/imdb_writer_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108113/imdb_writer_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108114/imdb_writer_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161819/imdb_writer_mlp.pdf)
 
 ## MusicBrainz band
 [NB](https://github.com/Wikidata/soweego/files/3108129/musicbrainz_band_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108130/musicbrainz_band_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108132/musicbrainz_band_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161832/musicbrainz_band_mlp.pdf)
 
 ## MusicBrainz musician
 [NB](https://github.com/Wikidata/soweego/files/3108125/musicbrainz_musician_nb_linker_result.pdf),
 [SVM](https://github.com/Wikidata/soweego/files/3108127/musicbrainz_musician_svm_linker_result.pdf),
 [SLP](https://github.com/Wikidata/soweego/files/3108128/musicbrainz_musician_slp_linker_result.pdf).
+[MLP](https://github.com/Wikidata/soweego/files/3161833/musicbrainz_musician_mlp.pdf)
 
 # Comparison
 See the plots above to have a rough idea on the amount of confident predictions.
@@ -113,87 +135,87 @@ Threshold values:
 ## Discogs band
 WD items: 50,316
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .789 | .785 | .777 | .776
-| Recall | .941 | .946 | .963 | .957
-| F-score | .859 | .858 | .86 | .857
-| # predictions | 820 | 51 | 94,430 | 91,295
-| # confident | 219 | N.A. | 1,660 | 5,355
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .789 | .785 | .777 | .776 | .833
+| Recall | .941 | .946 | .963 | .957 | .914
+| F-score | .859 | .858 | .86 | .857 | .872
+| # predictions | 820 | 51 | 94,430 | 91,295 | 91,132
+| # confident | 219 | N.A. | 1,660 | 5,355 | 11,114
 
 ## Discogs musician
 WD items: 199,180
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .836 | .814 | .815 | .815
-| Recall | .958 | .986 | .985 | .985
-| F-score | .893 | .892 | .892 | .892
-| # predictions | 3,872 | 200 | 533,301 | 517,450
-| # confident | 1,101 | N.A. | 98,172 | 58,437
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .836 | .814 | .815 | .815 | .849
+| Recall | .958 | .986 | .985 | .985 | .961
+| F-score | .893 | .892 | .892 | .892 | .902
+| # predictions | 3,872 | 200 | 533,301 | 517,450 | 514,488
+| # confident | 1,101 | N.A. | 98,172 | 58,437 | 57,184
 
 ## IMDb director
 WD items: 9,249
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .897 | .919 | .908 | .867
-| Recall | .971 | .942 | .958 | .953
-| F-score | .932 | .93 | .932 | .908
-| # predictions | 192 | 10 | 17,557 | 17,187
-| # confident | 60 | N.A. | 1,616 | 553
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .897 | .919 | .908 | .867 | .916
+| Recall | .971 | .942 | .958 | .953 | .961
+| F-score | .932 | .93 | .932 | .908 | .938
+| # predictions | 192 | 10 | 17,557 | 17,187 | 16,881
+| # confident | 60 | N.A. | 1,616 | 553 | 1,810
 
 ## IMDb musician
 WD items: 217,139
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .891 | .917 | .908 | .922
-| Recall | .96 | .937 | .942 | .914
-| F-score | .924 | .927 | .924 | .918
-| # predictions | 4,806 | 218 | 406,674 | 398,346
-| # confident | 1,341 | N.A. | 21,462 | 7,244
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .891 | .917 | .908 | .922 | .903
+| Recall | .96 | .937 | .942 | .914 | .951
+| F-score | .924 | .927 | .924 | .918 | .926
+| # predictions | 4,806 | 218 | 406,674 | 398,346 | 376,857
+| # confident | 1,341 | N.A. | 21,462 | 7,244 | 16,272
 
 ## IMDb producer
 WD items: 2,251
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .871 | .92 | .923 | .862
-| Recall | .97 | .938 | .926 | .914
-| F-score | .918 | .929 | .925 | .883
-| # predictions | 56 | 3 | 5,249 | 5,116
-| # confident | 15 | N.A. | 507 | 180
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .871 | .92 | .923 | .862 | .912
+| Recall | .97 | .938 | .926 | .914 | .956
+| F-score | .918 | .929 | .925 | .883 | .933
+| # predictions | 56 | 3 | 5,249 | 5,116 | 5,094
+| # confident | 15 | N.A. | 507 | 180 | 529
 
 ## IMDb writer
 WD items: 16,446
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .91 | .936 | .932 | .903
-| Recall | .961 | .948 | .954 | .955
-| F-score | .935 | .942 | .943 | .928
-| # predictions | 428 | 17 | 45,122 | 44,338
-| # confident | 138 | N.A. | 2,934 | 1,548
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .91 | .936 | .932 | .903 | .921
+| Recall | .961 | .948 | .954 | .955 | .962
+| F-score | .935 | .942 | .943 | .928 | .941
+| # predictions | 428 | 17 | 45,122 | 44,338 | 43,868 
+| # confident | 138 | N.A. | 2,934 | 1,548 | 3,234
 
 ## MusicBrainz band
 WD items: 32,658
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .822 | .943 | .939 | .93
-| Recall | .985 | .888 | .893 | .885
-| F-score | .896 | .914 | .915 | .907
-| # predictions | 265 | 33 | 39,618 | 38,012
-| # confident | 46 | N.A. | 1,475 | 501
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .822 | .943 | .939 | .93 | .933
+| Recall | .985 | .888 | .893 | .885 | .902
+| F-score | .896 | .914 | .915 | .907 | .918
+| # predictions | 265 | 33 | 39,618 | 38,012 | 33,981
+| # confident | 46 | N.A. | 1,475 | 501 | 1,506
 
 ## MusicBrainz musician
 WD items: 153,725
 
-| Measure | NB | LSVM | SVM | SLP
-| --- | --- | --- | --- | ---
-| Precision | .955 | .941 | .95 | .943
-| Recall | .936 | .962 | .938 | .956
-| F-score | .946 | .952 | .944 | .949
-| # predictions | 2,833 | 154 | 280,029 | 260,530
-| # confident | 1,212 | N.A. | 7,496 | 7,339
+| Measure | NB | LSVM | SVM | SLP | MLP
+| --- | --- | --- | --- | --- | ---
+| Precision | .955 | .941 | .95 | .943 | .940
+| Recall | .936 | .962 | .938 | .956 | .968
+| F-score | .946 | .952 | .944 | .949 | .954
+| # predictions | 2,833 | 154 | 280,029 | 260,530 | 194,505
+| # confident | 1,212 | N.A. | 7,496 | 7,339 | 8,470

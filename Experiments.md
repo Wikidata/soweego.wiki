@@ -218,9 +218,131 @@ https://github.com/Wikidata/soweego/issues/176
 | mlp max | .939 | .970 | .954
 
 ## Takeaways
-The impact of max Levenshtein:
+Max Levenshtein has the following impact:
 - NB is always improved or left untouched;
 - LSVM is always improved, left untouched for IMDb director, but worsens for MusicBrainz band;
 - SVM is often left untouched, but worsens for IMDb director and MusicBrainz band;
 - SLP is always improved with the highest impact, left untouched for MusicBrainz;
 - **conclusion:** max Levenshtein should replace the average one.
+
+# String kernel feature
+https://github.com/Wikidata/soweego/issues/174
+
+## Setting
+- run: May 8 2019;
+- output folder: `soweego-2.eqiad.wmflabs:/srv/dev/20190508/`;
+- head commit: 0c5137fc4fe446abdb6df6dbde277b7aa15881c5;
+- command: `python -m soweego linker evaluate ${Algorithm} ${Dataset} ${Entity}`.
+
+## Discogs band
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .788 | **.942** | .859
+| nb | .789 | .941 | .859
+| lsvm +sk | .785 | .946 | .858
+| lsvm | .785 | .946 | .858
+| svm +sk | .778 | .963 | **.861**
+| svm | .777 | .963 | .860
+| slp +sk | **.783** | .947 | .857
+| slp | .776 | **.956** | .857
+| mlp +sk | .848 | .913 | .879
+
+## Discogs musician
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .836 | .958 | .893
+| nb | .836 | .958 | .893
+| lsvm +sk | **.816** | .985 | .892
+| lsvm | .814 | **.986** | .892
+| svm +sk | .815 | .985 | .892
+| svm | .815 | .985 | .892
+| slp +sk | **.820** | .978 | .892
+| slp | .815 | **.985** | .892
+| mlp +sk | .868 | .948 | .906
+
+## Imdb director
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .897 | .971 | .932
+| nb | .897 | .971 | .932
+| lsvm +sk | .923 | .949 | **.935**
+| lsvm | .919 | .942 | .930
+| svm +sk | **.914** | .950 | .931
+| svm | .908 | .958 | **.932**
+| slp +sk | **.918** | .955 | **.936**
+| slp | .867 | .953 | .908
+| mlp +sk | .918 | .964 | .941
+
+## Imdb musician
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .891 | **.961** | .924
+| nb | .891 | .960 | .924
+| lsvm +sk | .922 | .941 | **.931**
+| lsvm | .917 | .937 | .927
+| svm +sk | .910 | .949 | **.929**
+| svm | .908 | .942 | .924
+| slp +sk | .922 | .934 | **.928**
+| slp | .922 | .914 | .918
+| mlp +sk | .914 | .958 | .935
+
+## Imdb producer
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .871 | .970 | .918
+| nb | .871 | .970 | .918
+| lsvm +sk | .921 | .943 | **.932**
+| lsvm | .920 | .938 | .929
+| svm +sk | .923 | **.927** | .925
+| svm | .923 | .926 | .925
+| slp +sk | .916 | .942 | **.929**
+| slp | .862 | .914 | .883
+| mlp +sk | .912 | .959 | .935
+
+## Imdb writer
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .910 | .961 | .935
+| nb | .910 | .961 | .935
+| lsvm +sk | .938 | .953 | **.945**
+| lsvm | .936 | .948 | .942
+| svm +sk | .933 | .957 | **.945**
+| svm | .932 | .954 | .943
+| slp +sk | .939 | .948 | **.943**
+| slp | .903 | **.955** | .928
+| mlp +sk | .931 | .968 | .949
+
+## Musicbrainz band
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .821 | .985 | .896
+| nb | **.822** | .985 | .896
+| lsvm +sk | .940 | .895 | **.917**
+| lsvm | **.943** | .888 | .914
+| svm +sk | .937 | .899 | **.918**
+| svm | **.939** | .893 | .915
+| slp +sk | .952 | .873 | **.911**
+| slp | .930 | **.885** | .907
+| mlp +sk | .937 | .904 | .920
+
+## Musicbrainz musician
+| Algorithm | Precision | Recall | F-score
+| --- | --- | --- | ---
+| nb +sk | .955 | .936 | .946
+| nb | .955 | .936 | .946
+| lsvm +sk | .938 | **.965** | .951
+| lsvm | .941 | .962 | **.952**
+| svm +sk | **.951** | .938 | .944
+| svm | .950 | .938 | .944
+| slp +sk | .941 | .958 | **.950**
+| slp | **.943** | .956 | .949
+| mlp +sk | .939 | .972 | .955
+
+## Takeaways
+The string kernel feature:
+- has the most positive impact on SLP;
+- slightly improves performance in most cases, but sligthly worsens:
+  - precision in 1 case, i.e., NB for MusicBrainz band;
+  - recall in 3 cases, i.e., SLP for Discogs band, LSVM & SLP for Discogs musician;
+  - f-score in 2 cases, i.e., SVM for IMDb director, LSVM for MusicBrainz musician.
+- **conclusion**: the string kernel feature should be added.

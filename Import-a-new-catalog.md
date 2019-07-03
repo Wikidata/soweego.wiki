@@ -1,4 +1,4 @@
-1. Ensure you have the [testing environment](https://github.com/Wikidata/soweego/wiki/How-do-I-test-soweego-on-my-machine%3F) up and running;
+1. Ensure you have the [test environment](https://github.com/Wikidata/soweego/wiki/Test-and-production-environments#test-environment) up and running;
 2. create a model file for the database you want to import in `${PROJECT_ROOT}/soweego/importer/models/`;
 3. call it `${NEW_DATABASE}_entity.py` and paste the snippet below. It is enough to replace `${NEW_DATABASE}` with your database name. Other variables (marked with a leading `$`) are optional;
 4. **optional:** you can define database-specific columns, see `TODO`. Column names **must be unique**: no overlapping among classes.
@@ -13,7 +13,7 @@ __author__ = '${YOUR_NAME_HERE}'
 __email__ = '${YOUR_EMAIL_HERE}'
 __version__ = '1.0'
 __license__ = 'GPL-3.0'
-__copyright__ = 'Copyleft 2018, ${YOUR_NAME_HERE}'
+__copyright__ = 'Copyleft ${YEAR}, ${YOUR_NAME_HERE}'
 
 from sqlalchemy import Column, ForeignKey, String
 from sqlalchemy.ext.declarative import declarative_base
